@@ -1,0 +1,14 @@
+# Hide directory listings and block direct access to private files
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:Authorization} ^(.*)
+  RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+  RewriteRule ^(\.env|database/|src/|node_modules/|Dockerfile|render\.yaml|package\.json|package-lock\.json|tsconfig\.json) - [F,L]
+</IfModule>
+
+<FilesMatch "^\.env">
+  Require all denied
+</FilesMatch>

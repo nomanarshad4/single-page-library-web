@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: labkafka-library-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health.php
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: ALLOWED_ORIGIN
+        value: https://labkafka-library.vercel.app
+      - key: APP_SECRET
+        generateValue: true
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_NAME
+        value: labkafka_library
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SSL_CA
+        value: /etc/ssl/certs/ca-certificates.crt
+      - key: GOOGLE_CLIENT_ID
+        value: 922791313871-p3s59r2cn8t19b9e9m4j705s8lccvh4b.apps.googleusercontent.com
+      - key: LIBRARIAN_PIN_HASH
+        sync: false

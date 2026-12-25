@@ -1,0 +1,13 @@
+{
+  "name": "labkafka-library",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LABKAFKA Archival Library — TypeScript API Client & PHP/MySQLi Backend",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

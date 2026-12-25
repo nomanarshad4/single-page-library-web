@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="LABKAFKA — Digital Archival Library & Single-Page Circulation Desk replacing paper registers with live catalog search, validated borrowing, waitlist queues, and protected records.">
+  <title>LABKAFKA — Archival Library &amp; Circulation Desk</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23261B29'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='36' fill='%23D4F338'%3ELK%3C/text%3E%3C/svg%3E">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-mark" aria-label="LABKAFKA Home">
+        <span class="brand-name">LABKAFKA</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Page Sections">
+        <a href="#catalog" class="nav-link nav-icon-link" id="headerMyBooksLink">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>My Books</span>
+        </a>
+
+        <div class="nav-dropdown" id="browseDropdown">
+          <button
+            type="button"
+            class="nav-link nav-icon-link nav-dropdown-trigger"
+            id="browseDropdownBtn"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="browseDropdownMenu"
+          >
+            <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>Browse</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-menu hidden" id="browseDropdownMenu" role="menu">
+            <button type="button" class="dropdown-item" id="browseAllStacksBtn" role="menuitem">All Stacks</button>
+            <button type="button" class="dropdown-item" id="browseTrendingBtn" role="menuitem">Trending</button>
+            <div class="dropdown-divider" role="separator"></div>
+            <button type="button" class="dropdown-item dropdown-item-accent" id="headerAddBookBtn" role="menuitem">
+              + Add Volume
+            </button>
+          </div>
+        </div>
+
+        <form class="header-search-form" id="headerSearchForm" role="search" aria-label="Search library catalog">
+          <label for="headerSearchInput" class="sr-only">Search catalog</label>
+          <input
+            type="search"
+            id="headerSearchInput"
+            class="header-search-input"
+            placeholder="Search"
+            autocomplete="off"
+          >
+          <button type="submit" class="header-search-btn" aria-label="Submit catalog search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </form>
+      </nav>
+
+      <div class="header-right-actions">
+        <button type="button" class="header-login-btn" id="headerLoginBtn" aria-expanded="false" aria-haspopup="true" aria-controls="loginModal">Log In</button>
+
+        <div class="nav-dropdown-menu nav-dropdown-right login-dropdown-popover hidden" id="loginModal" role="dialog" aria-labelledby="loginModalTitle">
+          <div class="modal-header login-popover-header">
+            <div>
+              <h3 class="modal-title-serif title-light login-popover-title" id="loginModalTitle">Log In to LABKAFKA</h3>
+            </div>
+            <button type="button" class="modal-close modal-close-light" data-close-modal="loginModal" aria-label="Close modal">&times;</button>
+          </div>
+
+          <form id="googleLoginForm" class="login-form-stack" novalidate>
+            <button type="submit" class="btn-google-signin" id="googleSignInBtn">
+              <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.02c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.27v3.11A12 12 0 0 0 12 24z"/>
+                <path fill="#FBBC05" d="M5.28 14.27A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.27V6.62H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.38l4.01-3.11z"/>
+                <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.62l4.01 3.11c.95-2.85 3.6-4.96 6.72-4.96z"/>
+              </svg>
+              <span>Continue with Google</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="header-user-wrap hidden" id="headerUserWrap">
+          <button
+            type="button"
+            class="header-user-pill"
+            id="headerUserBtn"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="headerUserMenu"
+          >
+            <span class="user-avatar-dot" id="headerUserInitial">G</span>
+            <span class="user-name-label" id="headerUserName">Patron</span>
+          </button>
+          <div class="nav-dropdown-menu nav-dropdown-right hidden" id="headerUserMenu" role="menu">
+            <div class="user-menu-meta">
+              <strong id="userMenuFullName">Google Patron</strong>
+              <span id="userMenuEmail">patron@gmail.com</span>
+            </div>
+            <div class="dropdown-divider" role="separator"></div>
+            <button type="button" class="dropdown-item" id="headerSignOutBtn" role="menuitem">Sign Out</button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="headerDrawerMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-dropdown-menu nav-dropdown-right hidden" id="headerDrawerMenu" role="menu">
+          <span class="dropdown-section-label mobile-drawer-only">My Account &amp; Desk</span>
+          <button type="button" class="dropdown-item mobile-drawer-only" id="drawerMyBooksBtn" role="menuitem">My Books</button>
+          <button type="button" class="dropdown-item mobile-drawer-only" id="drawerCartBtn" role="menuitem">Borrowing Cart</button>
+          <div class="dropdown-divider mobile-drawer-only" role="separator"></div>
+          <span class="dropdown-section-label">Browse Categories</span>
+          <button type="button" class="dropdown-item js-drawer-trending" role="menuitem">Trending</button>
+          <button type="button" class="dropdown-item js-drawer-category" data-category="all" role="menuitem">All Stacks</button>
+          <button type="button" class="dropdown-item js-drawer-category" data-category="Computer Science" role="menuitem">Computer Science</button>
+          <button type="button" class="dropdown-item js-drawer-category" data-category="Design" role="menuitem">Design &amp; Arch.</button>
+          <button type="button" class="dropdown-item js-drawer-category" data-category="Philosophy" role="menuitem">Philosophy</button>
+          <button type="button" class="dropdown-item js-drawer-category" data-category="Literature" role="menuitem">Literature</button>
+          <button type="button" class="dropdown-item js-drawer-category" data-category="Medicine" role="menuitem">Medicine &amp; Health</button>
+          <button type="button" class="dropdown-item js-drawer-category" data-category="Personal Growth" role="menuitem">Personal Growth</button>
+          <button type="button" class="dropdown-item js-drawer-category" data-category="Science" role="menuitem">Science &amp; Physics</button>
+          <button type="button" class="dropdown-item js-drawer-category" data-category="History" role="menuitem">History &amp; Econ.</button>
+          <div class="dropdown-divider" role="separator"></div>
+          <span class="dropdown-section-label">Desk &amp; Tools</span>
+          <button type="button" class="dropdown-item dropdown-item-accent" id="drawerAddBookBtn" role="menuitem">+ Add Volume</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section" aria-label="LABKAFKA Hero Showcase">
+      <div class="container hero-stage">
+        <div class="hero-wordmark-wrap">
+          <h1 class="hero-wordmark" aria-label="LABKAFKA">LABKAFKA</h1>
+          <figure class="hero-artwork" aria-label="Open antique hardcover book with fluttering pages and brass bookmark">
+            <img
+              src="images/hero-book.png"
+              alt="Antique open hardcover book with fluttering parchment pages and antique brass bookmark"
+              id="heroBookImg"
+              width="920"
+              height="520"
+            >
+          </figure>
+        </div>
+
+        <div class="hero-quote-row">
+          <blockquote class="hero-quote">
+            <p class="hero-quote-text">&ldquo;A book must be the axe for the frozen sea within us.&rdquo;</p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Book Catalog -->
+    <section id="catalog" class="band-parchment section-pad" aria-labelledby="catalogHeading">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <h2 id="catalogHeading" class="section-title-serif">Indexed Stacks &amp; Holdings</h2>
+          </div>
+          <div class="section-lead-action">
+            <button type="button" class="btn-chartreuse" id="openAddBookBtn">+ Add new volume</button>
+          </div>
+        </div>
+
+        <!-- Library Stats Bar -->
+        <div class="metrics-bar" aria-label="Live Library Statistics">
+          <div class="metric-cell">
+            <span class="metric-label">CATALOGED TITLES</span>
+            <strong class="metric-value" id="metricTitles">0</strong>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">AVAILABLE COPIES</span>
+            <strong class="metric-value accent-text" id="metricAvailable">0</strong>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">ACTIVE LOANS</span>
+            <strong class="metric-value" id="metricActiveLoans">0</strong>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">OVERDUE / WAITLIST</span>
+            <strong class="metric-value danger-text" id="metricAlerts">0 / 0</strong>
+          </div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="catalog-controls">
+          <div class="search-wrap">
+            <label for="catalogSearch" class="sr-only">Search catalog by title, author, ISBN, or call number</label>
+            <input
+              type="search"
+              id="catalogSearch"
+              class="input-dark"
+              placeholder="SEARCH"
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="select-filters">
+            <label for="availabilityFilter" class="sr-only">Filter by availability</label>
+            <select id="availabilityFilter" class="select-dark">
+              <option value="all">All Holdings</option>
+              <option value="available">Available Only</option>
+              <option value="out">Checked Out (Waitlist)</option>
+            </select>
+
+            <label for="sortCatalog" class="sr-only">Sort catalog</label>
+            <select id="sortCatalog" class="select-dark">
+              <option value="callNo">Sort: Call Number</option>
+              <option value="title">Sort: Title (A–Z)</option>
+              <option value="available">Sort: Most Available</option>
+              <option value="year">Sort: Newest Edition</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="category-bar">
+          <div class="category-boxes" id="categoryPills" role="group" aria-label="Filter by book category">
+            <!-- Category boxes added by js/app.js -->
+          </div>
+          <p class="active-category-heading" id="activeCategoryLabel">All Stacks</p>
+        </div>
+
+        <!-- Book Cards Grid -->
+        <div class="catalog-grid" id="catalogGrid" aria-live="polite">
+          <!-- Book cards added by js/app.js -->
+        </div>
+
+        <!-- Page Numbers & Prev/Next Buttons -->
+        <div class="catalog-pagination-bottom hidden" id="catalogPagination" aria-label="Catalog page navigation">
+          <div class="pagination-pages" id="catalogPageButtons"></div>
+          <div class="pagination-actions">
+            <button type="button" class="btn-outline-dark btn-sm-pill" id="catalogPrevPageBtn">&lsaquo; Previous</button>
+            <button type="button" class="btn-outline-dark btn-sm-pill" id="catalogNextPageBtn">Next &rsaquo;</button>
+            <button type="button" class="btn-outline-dark btn-sm-pill" id="catalogShowAllBtn">Show All</button>
+          </div>
+        </div>
+
+        <div class="empty-state hidden" id="catalogEmptyState">
+          <p class="empty-title">No volumes matched your filter criteria.</p>
+          <p class="empty-sub">Try clearing the search query or switching to "All Stacks".</p>
+          <button type="button" class="btn-outline-dark" id="resetCatalogFiltersBtn">Reset all filters</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand-col">
+          <h3 class="footer-brand-title">LABKAFKA</h3>
+          <p class="footer-brand-desc">
+            A curated archival catalog of books, circulation records, and literary stacks.
+          </p>
+          <div class="footer-social-row" aria-label="Social Links">
+            <a href="#top" class="footer-social-link" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.02c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 1: ABOUT -->
+        <div class="footer-col">
+          <h3 class="footer-heading">ABOUT</h3>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" data-info-topic="vision">Vision</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-topic="loanPolicy">Loan Policy</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: CONTRIBUTE -->
+        <div class="footer-col footer-mobile-hide">
+          <h3 class="footer-heading">CONTRIBUTE</h3>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" onclick="document.getElementById('openAddBookBtn').click()">Add a Book</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-topic="volunteer">Volunteer</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: SUPPORT -->
+        <div class="footer-col">
+          <h3 class="footer-heading">SUPPORT</h3>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" data-info-topic="aboutUs">About Us</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-topic="support">Support</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: DISCOVER -->
+        <div class="footer-col footer-mobile-hide">
+          <h3 class="footer-heading">DISCOVER</h3>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" data-info-topic="subjects">Subjects</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-topic="trending">Trending</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-topic="libraryExplorer">Library Explorer</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-topic="lists">Lists</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-topic="bookTalks">Book Talks</button></li>
+            <li><button type="button" class="footer-link-btn" data-info-topic="advancedSearch">Advanced Search</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="hairline-light footer-rule">
+
+      <div class="footer-bottom-bar">
+        <p class="footer-legal">
+          An initiative of <strong>LABKAFKA Archive</strong>, NASTP Institute of Information Technology.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Add / Edit Book Modal -->
+  <div class="modal-backdrop hidden" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
+    <div class="modal-card modal-parchment">
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker hidden" id="bookModalKicker"></p>
+          <h3 class="modal-title-serif" id="bookModalTitle">Add New Volume to Archive</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="bookModal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="bookForm" novalidate>
+        <input type="hidden" id="editBookId">
+
+        <div class="form-row-two">
+          <div class="field-group">
+            <label for="bookTitle" class="field-label">Book Title <span class="req">*</span></label>
+            <input type="text" id="bookTitle" class="input-parchment">
+            <span class="field-error" id="errBookTitle"></span>
+          </div>
+          <div class="field-group">
+            <label for="bookAuthor" class="field-label">Author <span class="req">*</span></label>
+            <input type="text" id="bookAuthor" class="input-parchment">
+            <span class="field-error" id="errBookAuthor"></span>
+          </div>
+        </div>
+
+        <div class="form-row-two">
+          <div class="field-group">
+            <label for="bookIsbn" class="field-label">ISBN-13 (Unique) <span class="req">*</span></label>
+            <input type="text" id="bookIsbn" class="input-parchment" placeholder="e.g. 978-0-8052-1106-1">
+            <span class="field-error" id="errBookIsbn"></span>
+          </div>
+          <div class="field-group">
+            <label for="bookCallNo" class="field-label">Call Number <span class="req">*</span></label>
+            <input type="text" id="bookCallNo" class="input-parchment" placeholder="e.g. LK-LIT-09">
+            <span class="field-error" id="errBookCallNo"></span>
+          </div>
+        </div>
+
+        <div class="form-row-three">
+          <div class="field-group">
+            <label for="bookCategory" class="field-label">Category <span class="req">*</span></label>
+            <select id="bookCategory" class="input-parchment">
+              <option value="" selected disabled>Select a category...</option>
+              <option value="Literature">Literature</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Design">Design</option>
+              <option value="Philosophy">Philosophy</option>
+              <option value="Medicine">Medicine &amp; Health</option>
+              <option value="Personal Growth">Personal Growth</option>
+              <option value="Science">Science &amp; Physics</option>
+              <option value="History">History &amp; Economics</option>
+            </select>
+            <span class="field-error" id="errBookCategory"></span>
+          </div>
+          <div class="field-group">
+            <label for="bookYear" class="field-label">Year <span class="req">*</span></label>
+            <input type="number" id="bookYear" class="input-parchment" placeholder="e.g. 1926" min="1450" max="2026">
+            <span class="field-error" id="errBookYear"></span>
+          </div>
+          <div class="field-group">
+            <label for="bookCopies" class="field-label">Total Copies <span class="req">*</span></label>
+            <input type="number" id="bookCopies" class="input-parchment" placeholder="e.g. 3" min="1" max="50">
+            <span class="field-error" id="errBookCopies"></span>
+          </div>
+        </div>
+
+        <div class="form-row-two">
+          <div class="field-group">
+            <label for="bookShelf" class="field-label">Shelf Bay <span class="req">*</span></label>
+            <input type="text" id="bookShelf" class="input-parchment" placeholder="e.g. Bay A-06">
+            <span class="field-error" id="errBookShelf"></span>
+          </div>
+          <div class="field-group">
+            <label for="bookPublisher" class="field-label">Publisher</label>
+            <input type="text" id="bookPublisher" class="input-parchment" placeholder="e.g. Schocken Classics">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="bookDesc" class="field-label">Editorial Synopsis <span class="req">*</span></label>
+          <textarea id="bookDesc" class="input-parchment" rows="2" placeholder="Concise description of the volume..."></textarea>
+          <span class="field-error" id="errBookDesc"></span>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-outline-dark" data-close-modal="bookModal">Cancel</button>
+          <button type="submit" class="btn-chartreuse-dark" id="saveBookBtn">Save volume &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Book Details Modal -->
+  <div class="modal-backdrop hidden" id="bookDetailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsBookTitle">
+    <div class="modal-card modal-parchment modal-details-card">
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker" id="detailsBookKicker">ARCHIVAL VOLUME</p>
+          <h3 class="modal-title-serif" id="detailsBookTitle">Book Title</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="bookDetailsModal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="book-details-layout">
+        <div class="book-details-cover-col">
+          <img src="" alt="" id="detailsBookCover" class="book-details-cover-img">
+          <span class="status-badge" id="detailsStatusBadge">Available</span>
+        </div>
+
+        <div class="book-details-info-col">
+          <p class="book-details-author" id="detailsBookAuthor">Author &middot; Year &middot; Publisher</p>
+          <p class="book-details-synopsis" id="detailsBookSynopsis"></p>
+
+          <div class="book-specs">
+            <div class="book-spec-row"><span>ISBN-13</span><strong id="detailsBookIsbn">—</strong></div>
+            <div class="book-spec-row"><span>Shelf bay</span><strong id="detailsBookShelf">—</strong></div>
+            <div class="book-spec-row"><span>Copies on shelf</span><strong id="detailsBookCopies">—</strong></div>
+          </div>
+
+          <div class="book-action-trio">
+            <button type="button" class="btn-trio" id="detailsReadBtn">Read</button>
+            <button type="button" class="btn-trio btn-trio-primary" id="detailsBorrowBtn">Borrow</button>
+            <button type="button" class="btn-trio" id="detailsDownloadBtn">Download</button>
+          </div>
+
+          <div class="book-card-utilities">
+            <button type="button" class="util-link" id="detailsEditBtn">Edit record</button>
+            <button type="button" class="util-link util-link-danger" id="detailsDeleteBtn">Delete (PIN)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Borrowing Cart Drawer -->
+  <div class="cart-drawer-backdrop hidden" id="cartDrawerBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer hidden" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div class="cart-drawer-header">
+      <h3 class="cart-drawer-title" id="cartDrawerTitle">Borrowing Cart</h3>
+      <button type="button" class="modal-close modal-close-light" id="closeCartDrawerBtn" aria-label="Close cart drawer">&times;</button>
+    </div>
+
+    <div class="cart-drawer-body">
+      <div class="cart-drawer-items" id="cartTableWrap">
+        <!-- Populated dynamically by js/app.js -->
+      </div>
+      <p class="cart-drawer-empty hidden" id="cartEmptyMsg">
+        Your borrowing cart is empty. Click any book in the catalog and select <strong>Borrow</strong> to add it here.
+      </p>
+    </div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-rows">
+        <div class="cart-summary-row cart-summary-total">
+          <span>Loan Term:</span>
+          <strong>14 Days &middot; Free</strong>
+        </div>
+      </div>
+
+      <div class="cart-footer-stack">
+        <button type="button" class="btn-chartreuse btn-full-width" id="proceedCartBtn">CHECKOUT &amp; ISSUE LOANS</button>
+        <button type="button" class="btn-outline-light btn-full-width" id="clearCartBtn">CLEAR CART</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Delete PIN Modal -->
+  <div class="modal-backdrop hidden" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card modal-plum">
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker kicker-accent">OPEN-ENDED SAFEGUARD</p>
+          <h3 class="modal-title-serif title-light" id="pinModalTitle">Librarian Authorization Required</h3>
+        </div>
+        <button type="button" class="modal-close modal-close-light" data-close-modal="pinModal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <p class="pin-target-desc" id="pinTargetDesc">
+        Confirm deletion of the selected archive record.
+      </p>
+
+      <div class="guard-banner guard-banner-dark hidden" id="pinBlockedAlert" role="alert"></div>
+
+      <form id="pinForm" novalidate>
+        <div class="field-group">
+          <label for="librarianPinInput" class="field-label label-light">
+            Enter 4-Digit Librarian PIN <span class="pin-demo-note">(Demo PIN: 2026)</span>
+          </label>
+          <input
+            type="password"
+            id="librarianPinInput"
+            class="input-dark"
+            maxlength="4"
+            inputmode="numeric"
+            placeholder="&bull;&bull;&bull;&bull;"
+            autocomplete="off"
+          >
+          <span class="field-error field-error-light" id="errLibrarianPin" role="alert"></span>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-outline-light" data-close-modal="pinModal">Cancel</button>
+          <button type="submit" class="btn-danger" id="confirmPinDeleteBtn">Authorize &amp; Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Book Reader Modal -->
+  <div class="modal-backdrop hidden" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerModalTitle">
+    <div class="modal-card modal-parchment modal-reader">
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker" id="readerKicker">ARCHIVE EDITION &middot; CALL NO.</p>
+          <h3 class="modal-title-serif" id="readerModalTitle">Book Title</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="readerModal" aria-label="Close reader">&times;</button>
+      </div>
+
+      <div class="reader-layout">
+        <div class="reader-cover-col">
+          <img id="readerCoverImg" src="" alt="Book cover" class="reader-cover-img">
+          <p class="reader-meta-line" id="readerMetaLine"></p>
+        </div>
+        <div class="reader-body-col">
+          <h4 class="reader-subhead">Editorial Synopsis &amp; Context</h4>
+          <p class="reader-text" id="readerSynopsis"></p>
+
+          <h4 class="reader-subhead">Reading Guide &amp; Key Themes</h4>
+          <ul class="reader-themes" id="readerThemes"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Info Modal -->
+  <div class="modal-backdrop hidden" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-card modal-parchment modal-info">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title-serif" id="infoModalTitle">Title</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="infoModal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <blockquote class="info-modal-quote" id="infoModalQuote"></blockquote>
+      <div class="info-modal-body" id="infoModalBody"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-outline-dark" data-close-modal="infoModal">Close</button>
+        <button type="button" class="btn-chartreuse-dark hidden" id="infoModalActionBtn">Explore</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14-Day Loan Notice Modal -->
+  <div class="modal-backdrop hidden" id="checkoutFineModal" role="dialog" aria-modal="true" aria-labelledby="checkoutFineTitle">
+    <div class="modal-card modal-parchment modal-info">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title-serif" id="checkoutFineTitle">Loan Notice</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="checkoutFineModal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="info-modal-body">
+        <p>After 14 days, a fine of <strong>500 rupees</strong> will be charged.</p>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-outline-dark" id="checkoutFineBackBtn">Back</button>
+        <button type="button" class="btn-chartreuse-dark" id="checkoutFineOkBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Books Modal -->
+  <div class="modal-backdrop hidden" id="myBooksModal" role="dialog" aria-modal="true" aria-labelledby="myBooksTitle">
+    <div class="modal-card modal-parchment modal-my-books">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title-serif" id="myBooksTitle">My Books</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="myBooksModal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div id="myBooksList" class="my-books-list"></div>
+      <p class="my-books-empty hidden" id="myBooksEmptyMsg">
+        You don&rsquo;t have any books in My Books yet. Borrow a book and click OK at checkout to see it here.
+      </p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-outline-dark" data-close-modal="myBooksModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Google Sign-In, jQuery, TypeScript API Client & App Script -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

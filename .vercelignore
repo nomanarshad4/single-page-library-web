@@ -1,0 +1,15 @@
+OEL_.docx
+.git
+.vscode
+.env
+.env.*
+.htaccess
+api
+database
+src
+Dockerfile
+render.yaml
+package.json
+package-lock.json
+tsconfig.json
+node_modules

@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["ES2017", "DOM"],
+    "module": "None",
+    "strict": true,
+    "outFile": "js/api-client.js",
+    "removeComments": false,
+    "noEmitOnError": true,
+    "skipLibCheck": true
+  },
+  "include": ["src/api.ts"]
+}
