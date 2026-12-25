@@ -13,6 +13,10 @@
 
 [Live Site](https://labkafka-library.vercel.app/) · [Highlights](#core-highlights) · [Features](#walkthrough) · [Architecture](#architecture) · [Tech Stack](#tech-stack) · [Quick Start](#quick-start)
 
+<br />
+
+![LABKAFKA Hero Overview](docs/screenshots/overview.png)
+
 </div>
 
 ---
@@ -33,13 +37,24 @@
 - Monumental `LABKAFKA` editorial header paired with a live KPI bar (**Cataloged Titles**, **Available Copies**, **Active Loans**, **Overdue / Waitlist**).
 - Interactive fanned-cover category cards, horizontal shelf scrolling, and paginated browsing.
 
+![Catalog & Indexed Stacks](docs/screenshots/catalog.png)
+
 ### Book Details, Reader & Offline Dossier
 - Clicking any volume opens **Book Details** with full bibliographic metadata (`ISBN-13`, `Shelf Bay`, `Copies`), **Read** (in-page synopsis & reading guide modal), **Borrow**, and **Download** (offline `.txt` study dossier).
 - Every `read` and `download` event is logged to `activity_logs` when connected to the backend.
 
+![Book Details Modal](docs/screenshots/details.png)
+
 ### Borrowing Cart, Login Gate & My Books
 - **Slide-Over Cart Drawer** manages up to 4 queued volumes.
 - **Checkout Flow**: `Borrow` → `CHECKOUT & ISSUE LOANS` → **Google Sign-In** (if signed out) → **Loan Notice** (`Back` / `OK`) → **My Books** with due-date tracking and late-return fine detection (`Rs. 500` after 14 days).
+
+![Checkout Google Sign-In Gate](docs/screenshots/login.png)
+
+### Mobile-Optimized Experience
+- Full-bleed swipeable category & book shelf carousels, streamlined mobile header/footer, and centered modals across `360×800` and `375×812` viewports.
+
+![Mobile View](docs/screenshots/mobile.png)
 
 ### Catalog Management & PIN Safeguard
 - **Add / Edit Volume** modal with client- and server-side validation for ISBN-13, Call Number, copies, and shelf location.
