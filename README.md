@@ -54,7 +54,7 @@
 ### Mobile-Optimized Experience
 - Full-bleed swipeable category & book shelf carousels, streamlined mobile header/footer, and centered modals across `360×800` and `375×812` viewports.
 
-![Mobile View](docs/screenshots/mobile.png)
+![Mobile View](docs/screenshots/mobile-hero.png)
 
 ### Catalog Management & PIN Safeguard
 - **Add / Edit Volume** modal with client- and server-side validation for ISBN-13, Call Number, copies, and shelf location.
