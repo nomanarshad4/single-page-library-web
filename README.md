@@ -23,11 +23,11 @@
 
 ## Core Highlights
 
-- **47-Volume Curated Catalog** — Pre-seeded across 8 academic & literary stacks (*Computer Science*, *Design*, *Philosophy*, *Literature*, *Medicine*, *Personal Growth*, *Science*, and *History*) with Open Library cover art, live KPI metrics, and instant filtering.
-- **Google OAuth 2.0 Patron Sign-In** — Integrated with Google Identity Services (`gsi/client`) and verified server-side in PHP (`api/auth.php`), issuing signed HMAC-SHA256 Bearer tokens while persisting patron profiles in MySQL.
-- **Accountable Borrowing & Late-Fine Flow** — Anonymous visitors can browse freely and queue up to 4 books in the Borrowing Cart, then sign in with Google between **Checkout** and the **14-Day Loan Notice** (*Rs. 500 fine after 14 days*) so every active loan is tied to a verified account.
-- **Transactional PHP 8 + MySQLi Backend** — Prepared statements (`bind_param`), atomic stock updates inside `mysqli` transactions, hashed visitor IP logging (`ip_hash`), and server-side Librarian PIN verification (`password_verify` / salted SHA-256).
-- **Desktop & Mobile Optimized** — Full-bleed snap carousels, swipeable pagination, centered modals, and tailored navigation across `1440×900` desktop and `360×800` / `375×812` mobile viewports.
+- **47 Volume** — Pre-seeded across 8 academic & literary stacks (*Computer Science*, *Design*, *Philosophy*, *Literature*, *Medicine*, *Personal Growth*, *Science*, and *History*) with Open Library cover art, live KPI metrics, and instant filtering.
+- **Google OAuth 2.0 Patron Sign-In** — Integrated with Google Identity Services (`gsi/client`) and verified server side in PHP (`api/auth.php`), issuing signed HMAC-SHA256 Bearer tokens while persisting patron profiles in MySQL.
+- **Accountable Borrowing** — You can borrow 4 books at a time, and Anonymous visitors cann't browse unless or until signing through google.
+- **Late Fine Flow** — Rs. 500 fine will be assigned after 14 days, so every active loan is tied to a verified account.
+- **Desktop & Mobile Optimized** — Full bleed snap carousels, swipeable pagination, centered modals, and tailored navigation across `1440×900` desktop and `360×800` / `375×812` mobile viewports.
 
 ---
 
