@@ -34,8 +34,8 @@
 ## Walkthrough
 
 ### Hero & Catalog Explorer
-- Monumental `LABKAFKA` editorial header paired with a live KPI bar (**Cataloged Titles**, **Available Copies**, **Active Loans**, **Overdue / Waitlist**).
-- Interactive fanned-cover category cards, horizontal shelf scrolling, and paginated browsing.
+- `LABKAFKA` editorial header paired with a live KPI bar (**Cataloged Titles**, **Available Copies**, **Active Loans**, **Overdue / Waitlist**).
+- Interactive fanned cover category cards, horizontal shelf scrolling, and paginated browsing.
 
 ![Catalog & Indexed Stacks](docs/screenshots/catalog.png)
 
